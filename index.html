@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5;
+            max-width: 428px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            padding-bottom: 70px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ddd;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .student-info {
+            margin-top: -5px;
+        }
+
+        .student-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .student-details {
+            background: white;
+            padding: 12px 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .student-program {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .student-mentor {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .id-cgpa {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .id-section, .cgpa-section {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Quick Actions Grid */
+        .quick-actions {
+            background: white;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            position: relative;
+        }
+
+        .action-icon.blue { background: #2196F3; }
+        .action-icon.green { background: #4CAF50; }
+        .action-icon.red { background: #F44336; }
+        .action-icon.purple { background: #9C27B0; }
+        .action-icon.orange { background: #FF9800; }
+        .action-icon.cyan { background: #00BCD4; }
+        .action-icon.indigo { background: #673AB7; }
+        .action-icon.pink { background: #E91E63; }
+
+        .action-label {
+            font-size: 12px;
+            color: #333;
+            text-align: center;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ff3333;
+            border-radius: 50%;
+        }
+
+        /* Course Cards */
+        .courses-section {
+            padding: 0 15px 20px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ddd;
+        }
+
+        .course-card.green-border { border-left-color: #4CAF50; }
+        .course-card.red-border { border-left-color: #F44336; }
+
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .course-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .course-code {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .attendance-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .attendance-circle.green {
+            border: 4px solid #4CAF50;
+            color: #4CAF50;
+        }
+
+        .attendance-circle.red {
+            border: 4px solid #F44336;
+            color: #F44336;
+        }
+
+        .attendance-info {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .attendance-info.red {
+            color: #F44336;
+        }
+
+        .attendance-info.green {
+            color: #4CAF50;
+        }
+
+        .attendance-count {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-top: 2px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 428px;
+            width: 100%;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0 8px;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            flex: 1;
+        }
+
+        .nav-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .nav-item.active .nav-icon {
+            background: #f0f0f0;
+            border-radius: 50%;
+            padding: 8px;
+        }
+
+        .nav-item.active .nav-label {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        /* Marks Page */
+        .page-header {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-align: center;
+            flex: 1;
+        }
+
+        .back-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #2196F3;
+        }
+
+        .refresh-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #2196F3;
+        }
+
+        .marks-list {
+            padding: 15px;
+        }
+
+        .mark-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .mark-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mark-course {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .mark-average {
+            font-size: 13px;
+            color: #2196F3;
+        }
+
+        .expand-icon {
+            font-size: 18px;
+            color: #2196F3;
+        }
+
+        .mark-details {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+            display: none;
+        }
+
+        .mark-item.expanded .mark-details {
+            display: block;
+        }
+
+        .mark-item.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .mark-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .performance-chart {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto;
+        }
+
+        /* Timetable Page */
+        .day-tabs {
+            background: white;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .day-tab {
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: #e0e0e0;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            white-space: nowrap;
+            color: #666;
+        }
+
+        .day-tab.active {
+            background: #546e7a;
+            color: white;
+        }
+
+        .timetable-content {
+            padding: 15px;
+        }
+
+        .time-slot {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .time-label {
+            width: 80px;
+            font-size: 13px;
+            color: #666;
+            padding-top: 15px;
+        }
+
+        .class-card {
+            flex: 1;
+            background: #546e7a;
+            border-radius: 10px;
+            padding: 15px;
+            color: white;
+        }
+
+        .class-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .class-instructor {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+
+        .class-time {
+            font-size: 12px;
+            color: #81C784;
+            margin-bottom: 8px;
+        }
+
+        .class-location {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .class-block {
+            opacity: 0.9;
+        }
+
+        .class-type {
+            color: #FFB74D;
+        }
+
+        /* Profile Page */
+        .profile-content {
+            padding: 20px;
+        }
+
+        .profile-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+        }
+
+        .profile-pic-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #ddd;
+            margin-bottom: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #1a1a1a;
+            width: 140px;
+        }
+
+        .info-value {
+            color: #666;
+            flex: 1;
+        }
+
+        .qualification-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        .qualification-table th,
+        .qualification-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .qualification-table th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .suspension-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        .suspension-details {
+            font-size: 12px;
+            color: #856404;
+            line-height: 1.5;
+        }
+
+        /* Hostel Page */
+        .hostel-info {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .hostel-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .hostel-row:last-child {
+            border-bottom: none;
+        }
+
+        .hostel-label {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .hostel-value {
+            color: #666;
+        }
+
+        .mess-menu {
+            background: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .mess-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .mess-illustration {
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        .mess-illustration img {
+            width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <div class="header">
+            <div class="header-left">
+              <div class="profile-pic" onclick="navigateTo('profile')">
+    <img src="Divesh-Khirne.png" alt="Profile Picture">
+</div>  
+                
+                <div class="student-info">
+                    <div class="student-name">SHUBHAM BHATT</div>
+                </div>
+            </div>
+            <div class="header-icons">
+                <button class="icon-btn">⚙️</button>
+                <button class="icon-btn">🕐</button>
+                <button class="icon-btn">📋</button>
+                <button class="icon-btn">☰</button>
+            </div>
+        </div>
+
+        <div class="student-details">
+            <div class="student-program">Bachelor of Engineering (Hons.) (Computer Science...</div>
+            <div class="student-mentor">Sonam Sharma (E17997) sonam.e17997@cumail.in</div>
+            <div class="id-cgpa">
+                <div class="id-section">24BDS-1</div>
+                <div class="cgpa-section">Cgpa : 7.11</div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <div class="actions-grid">
+                <button class="action-btn">
+                    <div class="action-icon blue">
+                        <span class="notification-dot"></span>
+                        ✉️
+                    </div>
+                    <span class="action-label">Messages</span>
+                </button>
+                <button class="action-btn">
+                    <div class="action-icon green">📈</div>
+                    <span class="action-label">Prediction</span>
+                </button>
+                <button class="action-btn" onclick="navigateTo('timetable')">
+                    <div class="action-icon red">
+                        <span class="notification-dot"></span>
+                        📅
+                    </div>
+                    <span class="action-label">Date Sheet</span>
+                </button>
+                <button class="action-btn">
+                    <div class="action-icon purple">👥</div>
+                    <span class="action-label">Leaves</span>
+                </button>
+                <button class="action-btn">
+                    <div class="action-icon orange">📢</div>
+                    <span class="action-label">Announceme...</span>
+                </button>
+                <button class="action-btn">
+                    <div class="action-icon cyan">💰</div>
+                    <span class="action-label">Fees</span>
+                </button>
+                <button class="action-btn" onclick="navigateTo('hostel')">
+                    <div class="action-icon indigo">🏢</div>
+                    <span class="action-label">Hostel</span>
+                </button>
+                <button class="action-btn">
+                    <div class="action-icon pink">💳</div>
+                    <span class="action-label">ID Card</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="courses-section">
+            <div class="course-card">
+                <div class="course-header">
+                    <div>
+                        <div class="course-title">General Proficiency-2</div>
+                        <div class="course-code">24GPT-122</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="attendance-circle" style="border: 4px solid #ddd; color: #999;">
+                            0.0
+                        </div>
+                        <div class="attendance-count">0/0</div>
+                    </div>
+                </div>
+                <div class="attendance-info">You need to attend 0 more lectures to fulfil eligibility criteria.</div>
+            </div>
+
+            
+
+            <div class="course-card red-border">
+                <div class="course-header">
+                    <div>
+                        <div class="course-title">Competitive Coding-I</div>
+                        <div class="course-code">24CSP-283</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="attendance-circle red">
+                            50.0
+                        </div>
+                        <div class="attendance-count">2/4</div>
+                    </div>
+                </div>
+                <div class="attendance-info red">You need to attend 4 more lectures to fulfil eligibility criteria.</div>
+            </div>
+
+            <div class="course-card green-border">
+                <div class="course-header">
+                    <div>
+                        <div class="course-title">Database Management System</div>
+                        <div class="course-code">24CSH-298</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="attendance-circle green">
+                            78.57
+                        </div>
+                        <div class="attendance-count">11/14</div>
+                    </div>
+                </div>
+                <div class="attendance-info green">You have passed the eligibility criteria and can</div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="navigateTo('marks')">
+                <div class="nav-icon">📊</div>
+                <div class="nav-label">Marks</div>
+            </button>
+            <button class="nav-item active">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Home</div>
+            </button>
+            <button class="nav-item" onclick="navigateTo('timetable')">
+                <div class="nav-icon">📅</div>
+                <div class="nav-label">TimeTable</div>
+            </button>
+            <button class="nav-item">
+                <div class="nav-icon">📈</div>
+                <div class="nav-label"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- MARKS PAGE -->
+    <div id="marks" class="page">
+        <div class="page-header">
+            <button class="back-btn" onclick="navigateTo('home')">←</button>
+            <div class="page-title">Marks</div>
+            <button class="refresh-btn">🔄</button>
+        </div>
+
+        <div class="marks-list">
+            <div class="mark-item" onclick="toggleExpand(this)">
+                <div class="mark-header">
+                    <div>
+                        <div class="mark-course">Competitive Coding-I (24CSP-283)</div>
+                        <div class="mark-average">Average: 86.67 %</div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="mark-details">
+                    <div class="mark-row">
+                        <span>Experiment-1</span>
+                        <span>26 / 30</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mark-item" onclick="toggleExpand(this)">
+                <div class="mark-header">
+                    <div>
+                        <div class="mark-course">Full Stack-I (24CSP-293)</div>
+                        <div class="mark-average">Average: 90.00 %</div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="mark-details">
+                    <div class="mark-row">
+                        <span>Assignment</span>
+                        <span>27 / 30</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mark-item" onclick="toggleExpand(this)">
+                <div class="mark-header">
+                    <div>
+                        <div class="mark-course">Database Management System (24CSH-298)</div>
+                        <div class="mark-average">Average: 85.00 %</div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="mark-details">
+                    <div class="mark-row">
+                        <span>Quiz-1</span>
+                        <span>17 / 20</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mark-item" onclick="toggleExpand(this)">
+                <div class="mark-header">
+                    <div>
+                        <div class="mark-course">Data Engineering-I (24CSH-281)</div>
+                        <div class="mark-average">Average: 0.00 %</div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+            </div>
+
+            <div class="performance-chart">
+                <div class="chart-title">Performance Chart</div>
+                <div class="chart-container">
+                    <svg width="280" height="280" viewBox="0 0 280 280">
+                        <circle cx="140" cy="140" r="120" fill="none" stroke="#e0e0e0" stroke-width="1"/>
+                        <circle cx="140" cy="140" r="90" fill="none" stroke="#e0e0e0" stroke-width="1"/>
+                        <circle cx="140" cy="140" r="60" fill="none" stroke="#e0e0e0" stroke-width="1"/>
+                        <circle cx="140" cy="140" r="30" fill="none" stroke="#e0e0e0" stroke-width="1"/>
+                        
+                        <line x1="140" y1="140" x2="140" y2="20" stroke="#e0e0e0" stroke-width="1"/>
+                        <line x1="140" y1="140" x2="260" y2="140" stroke="#e0e0e0" stroke-width="1"/>
+                        <line x1="140" y1="140" x2="140" y2="260" stroke="#e0e0e0" stroke-width="1"/>
+                        <line x1="140" y1="140" x2="20" y2="140" stroke="#e0e0e0" stroke-width="1"/>
+                        
+                        <polygon points="140,32 244,140 140,140 44,140" fill="#4FC3F7" opacity="0.3" stroke="#0288D1" stroke-width="2"/>
+                        
+                        <text x="140" y="15" text-anchor="middle" font-size="10" fill="#666">Competitive Cod...P-283</text>
+                        <text x="265" y="145" text-anchor="start" font-size="10" fill="#666">Full Stack I (2...P-293)</text>
+                        <text x="140" y="275" text-anchor="middle" font-size="10" fill="#666">Data Engineering...H-281</text>
+                        <text x="15" y="145" text-anchor="end" font-size="10" fill="#666">Database...H-298</text>
+                        
+                        <text x="140" y="130" text-anchor="middle" font-size="10" fill="#999">0%</text>
+                        <text x="140" y="110" text-anchor="middle" font-size="10" fill="#999">25%</text>
+                        <text x="140" y="80" text-anchor="middle" font-size="10" fill="#999">50%</text>
+                        <text x="140" y="50" text-anchor="middle" font-size="10" fill="#999">75%</text>
+                        <text x="140" y="28" text-anchor="middle" font-size="10" fill="#999">100%</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item active" onclick="navigateTo('marks')">
+                <div class="nav-icon">📊</div>
+                <div class="nav-label">Marks</div>
+            </button>
+            <button class="nav-item" onclick="navigateTo('home')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Home</div>
+            </button>
+            <button class="nav-item" onclick="navigateTo('timetable')">
+                <div class="nav-icon">📅</div>
+                <div class="nav-label">TimeTable</div>
+            </button>
+            <button class="nav-item">
+                <div class="nav-icon">📈</div>
+                <div class="nav-label"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- TIMETABLE PAGE -->
+    <div id="timetable" class="page">
+        <div class="page-header">
+            <button class="back-btn" onclick="navigateTo('home')">←</button>
+            <div class="page-title">Time Table</div>
+            <button class="refresh-btn">🔄</button>
+        </div>
+
+        <div class="day-tabs">
+            <button class="day-tab active">🕐 Monday</button>
+            <button class="day-tab">Tue</button>
+            <button class="day-tab">Wed</button>
+            <button class="day-tab">Thu</button>
+            <button class="day-tab">Fri</button>
+        </div>
+
+        <div class="timetable-content">
+            <div class="time-slot">
+                <div class="time-label">09:30 AM</div>
+                <div class="class-card">
+                    <div class="class-title">Competitive Coding-I</div>
+                    <div class="class-instructor">Sourav Jaiswal(E19756)</div>
+                    <div class="class-time">09:30 - 10:20 AM</div>
+                    <div class="class-location">
+                        <span class="class-block">Block-D3-301</span>
+                        <span class="class-type">GP-B<br>Practical</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="time-slot">
+                <div class="time-label">10:30 AM</div>
+                <div class="class-card">
+                    <div class="class-title">Competitive Coding-I</div>
+                    <div class="class-instructor">Sourav Jaiswal(E19756)</div>
+                    <div class="class-time">10:20 - 11:10 AM</div>
+                    <div class="class-location">
+                        <span class="class-block">Block-D3-301</span>
+                        <span class="class-type">GP-B<br>Practical</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="time-slot">
+                <div class="time-label">11:30 AM</div>
+                <div class="class-card">
+                    <div class="class-title">Design and Analysis of Algorithms</div>
+                    <div class="class-instructor">Pramod Vishwakarma(E9758)</div>
+                    <div class="class-time">11:20 - 12:10 PM</div>
+                    <div class="class-location">
+                        <span class="class-block">Block-D3-210</span>
+                        <span class="class-type">GP-B<br>Practical</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="time-slot">
+                <div class="time-label">12:30 PM</div>
+                <div class="class-card">
+                    <div class="class-title">Design and Analysis of Algorithms</div>
+                    <div class="class-instructor">Pramod Vishwakarma(E9758)</div>
+                    <div class="class-time">12:10 - 1:00 PM</div>
+                    <div class="class-location">
+                        <span class="class-block">Block-D3-210</span>
+                        <span class="class-type">GP-B<br>Practical</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="navigateTo('marks')">
+                <div class="nav-icon">📊</div>
+                <div class="nav-label">Marks</div>
+            </button>
+            <button class="nav-item" onclick="navigateTo('home')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Home</div>
+            </button>
+            <button class="nav-item active" onclick="navigateTo('timetable')">
+                <div class="nav-icon">📅</div>
+                <div class="nav-label">TimeTable</div>
+            </button>
+            <button class="nav-item">
+                <div class="nav-icon">📈</div>
+                <div class="nav-label"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div id="profile" class="page">
+        <div class="page-header">
+            <button class="back-btn" onclick="navigateTo('home')">←</button>
+            <div class="page-title">Student Profile</div>
+            <button class="refresh-btn">🔄</button>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-section">
+                <div class="section-title">Student Personal Information</div>
+                <div class="profile-pic-large">
+    <img src="Divesh-Khirne.png" alt="Profile Picture" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+</div>
+                <div class="info-row">
+                    <span class="info-label">UID</span>
+                    <span class="info-value">24BDA70108</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Name</span>
+                    <span class="info-value">SHUBHAM BHATT</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Father's Name</span>
+                    <span class="info-value">NARENDRA PRASAD BHATT</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Mother's Name</span>
+                    <span class="info-value">DURGA DEVI BHATT</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Religion</span>
+                    <span class="info-value">Hinduism</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">D.O.B.</span>
+                    <span class="info-value">03 Jan 2007</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Admission Year</span>
+                    <span class="info-value">2024</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">University</span>
+                    <span class="info-value">CU</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Current Semester</span>
+                    <span class="info-value">4</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Blood Group</span>
+                    <span class="info-value">O+</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Current Section</span>
+                    <span class="info-value">24BDS-1</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Program Code</span>
+                    <span class="info-value">CS228-B.E. (H) (CSE) (Data Science)</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Student Status</span>
+                    <span class="info-value">Active</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Cast</span>
+                    <span class="info-value">GEN</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Address</span>
+                    <span class="info-value">566/1 SHEKHPURI GANDHI NAGAR, ROOKREE, HARIDWAR, ROOKREE, UTTARAKHAND</span>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <div class="section-title">Qualification Details</div>
+                <table class="qualification-table">
+                    <thead>
+                        <tr>
+                            <th>Qualification</th>
+                            <th>Stream</th>
+                            <th>College School Institute</th>
+                            <th>University Board</th>
+                            <th>Passion Year</th>
+                            <th>Percent Marks</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>10th</td>
+                            <td>GENERAL</td>
+                            <td>ASASVM</td>
+                            <td>CENTRAL BOARD OF SECONDARY EDUCATION</td>
+                            <td>2022</td>
+                            <td>70.2</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>10+2</td>
+                            <td>NON-MEDICAL</td>
+                            <td>ASASVM</td>
+                            <td>CENTRAL BOARD OF SECONDARY EDUCATION</td>
+                            <td>2024</td>
+                            <td>61</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="profile-section">
+                <div class="section-title">Contact Details</div>
+                <table class="qualification-table">
+                    <thead>
+                        <tr>
+                            <th>Contact Type</th>
+                            <th>Residence</th>
+                            <th>Office</th>
+                            <th>Mobile</th>
+                            <th>EmailId</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Father</td>
+                            <td></td>
+                            <td></td>
+                            <td>9084737431</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Mother</td>
+                            <td></td>
+                            <td></td>
+                            <td>7302096251</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Student</td>
+                            <td></td>
+                            <td></td>
+                            <td>9458371044</td>
+                            <td>vandanabhatt2001@gmail.com</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="profile-section">
+                <div class="section-title">Suspension Details</div>
+                <table class="qualification-table">
+                    <thead>
+                        <tr>
+                            <th>Suspended From</th>
+                            <th>FromDate</th>
+                            <th>ToDate</th>
+                            <th>Reason</th>
+                            <th>Remarks</th>
+                            <th>Suspended Date</th>
+                            <th>Revoke Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hostel</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>Indulged in Activities of Gross Indiscipline</td>
+                            <td style="font-size: 10px;">Dear Shubham Bhatt, This letter serves as a formal warning in response to your involvement in an act of Indiscipline in the University Hostel. Your conduct is in violation of the standards outlined in the University's Rules, Regulations and Code of Conduct, which are in place to ensure a safe, respectful, and academically focused environment for all members of the University community. After reviewing your written apology and considering your acknowledgment of the misconduct, the University has decided to issue this formal warning as a measure. You are hereby strictly cautioned to avoid any further violations. Please be aware that any recurrence of such behaviour will lead to severe disciplinary action, which may include suspension, rustication, or other appropriate measures.</td>
+                            <td>10/18/2025</td>
+                            <td>Warning</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="navigateTo('marks')">
+                <div class="nav-icon">📊</div>
+                <div class="nav-label">Marks</div>
+            </button>
+            <button class="nav-item" onclick="navigateTo('home')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Home</div>
+            </button>
+            <button class="nav-item" onclick="navigateTo('timetable')">
+                <div class="nav-icon">📅</div>
+                <div class="nav-label">TimeTable</div>
+            </button>
+            <button class="nav-item">
+                <div class="nav-icon">📈</div>
+                <div class="nav-label"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- HOSTEL PAGE -->
+    <div id="hostel" class="page">
+        <div class="page-header">
+            <button class="back-btn" onclick="navigateTo('home')">←</button>
+            <div class="page-title">Hostel</div>
+            <button class="refresh-btn">🔄</button>
+        </div>
+
+        <div class="hostel-info">
+            <div class="hostel-row">
+                <span class="hostel-label">Hostel Status</span>
+                <span class="hostel-value">Active</span>
+            </div>
+            <div class="hostel-row">
+                <span class="hostel-label">Seater</span>
+                <span class="hostel-value">5 Seater</span>
+            </div>
+            <div class="hostel-row">
+                <span class="hostel-label">Hostel Name</span>
+                <span class="hostel-value">Zakir A</span>
+            </div>
+            <div class="hostel-row">
+                <span class="hostel-label">Room No</span>
+                <span class="hostel-value">809-E</span>
+            </div>
+            <div class="hostel-row">
+                <span class="hostel-label">Hostel Reporting Status</span>
+                <span class="hostel-value">Reported on Jan 12 2026 10:15AM</span>
+            </div>
+        </div>
+
+        <div class="mess-menu">
+            <div class="mess-title">Hostel Mess Menu</div>
+            <div class="mess-illustration">
+                <svg width="350" height="250" viewBox="0 0 350 250">
+                    <!-- Food Truck -->
+                    <rect x="80" y="80" width="120" height="80" fill="#c62828" rx="5"/>
+                    <rect x="60" y="100" width="160" height="60" fill="#d32f2f" rx="5"/>
+                    
+                    <!-- Windows -->
+                    <rect x="75" y="110" width="30" height="25" fill="#1a237e" opacity="0.3"/>
+                    <rect x="115" y="110" width="30" height="25" fill="#1a237e" opacity="0.3"/>
+                    
+                    <!-- Awning -->
+                    <path d="M200 100 Q220 90 240 100 L240 130 Q220 120 200 130 Z" fill="#4caf50" stroke="#2e7d32" stroke-width="2"/>
+                    <path d="M200 100 L200 130" stroke="#fff" stroke-width="1"/>
+                    <path d="M220 90 L220 120" stroke="#fff" stroke-width="1"/>
+                    <path d="M240 100 L240 130" stroke="#fff" stroke-width="1"/>
+                    
+                    <!-- Wheels -->
+                    <circle cx="100" cy="160" r="15" fill="#424242"/>
+                    <circle cx="100" cy="160" r="8" fill="#757575"/>
+                    <circle cx="180" cy="160" r="15" fill="#424242"/>
+                    <circle cx="180" cy="160" r="8" fill="#757575"/>
+                    
+                    <!-- Pizza text -->
+                    <text x="175" y="60" font-size="36" font-weight="bold" fill="#c62828" font-family="Arial">Pizza</text>
+                    <text x="100" y="50" font-size="28" font-weight="bold" fill="#9c27b0" font-family="Arial" opacity="0.6">Pizza</text>
+                    
+                    <!-- People -->
+                    <!-- Person 1 -->
+                    <circle cx="40" cy="130" r="10" fill="#ffcc80"/>
+                    <rect x="35" y="140" width="10" height="20" fill="#ff6f00"/>
+                    <rect x="30" y="145" width="5" height="15" fill="#ffcc80"/>
+                    
+                    <!-- Person 2 -->
+                    <circle cx="270" cy="125" r="10" fill="#ffcc80"/>
+                    <rect x="265" y="135" width="10" height="20" fill="#1976d2"/>
+                    
+                    <!-- Person 3 -->
+                    <circle cx="300" cy="130" r="10" fill="#ffcc80"/>
+                    <rect x="295" y="140" width="10" height="20" fill="#c62828"/>
+                    
+                    <!-- Person 4 (child) -->
+                    <circle cx="250" cy="145" r="8" fill="#ffcc80"/>
+                    <rect x="246" y="153" width="8" height="15" fill="#e91e63"/>
+                    
+                    <!-- Decorative bunting -->
+                    <path d="M20 40 L40 50 L20 60 M40 50 L60 40 L60 60 M60 40 L80 50 L60 60 M80 50 L100 40 L100 60" fill="none" stroke="#ff9800" stroke-width="2"/>
+                    <path d="M250 40 L270 50 L250 60 M270 50 L290 40 L290 60 M290 40 L310 50 L290 60 M310 50 L330 40 L330 60" fill="none" stroke="#ff9800" stroke-width="2"/>
+                    
+                    <!-- Ground -->
+                    <ellipse cx="175" cy="170" rx="150" ry="10" fill="#81c784" opacity="0.3"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="navigateTo('marks')">
+                <div class="nav-icon">📊</div>
+                <div class="nav-label">Marks</div>
+            </button>
+            <button class="nav-item" onclick="navigateTo('home')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Home</div>
+            </button>
+            <button class="nav-item" onclick="navigateTo('timetable')">
+                <div class="nav-icon">📅</div>
+                <div class="nav-label">TimeTable</div>
+            </button>
+            <button class="nav-item">
+                <div class="nav-icon">📈</div>
+                <div class="nav-label"></div>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update bottom nav active state
+            document.querySelectorAll('.bottom-nav').forEach(nav => {
+                nav.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleExpand(element) {
+            element.classList.toggle('expanded');
+        }
+
+        // Set initial page
+        document.addEventListener('DOMContentLoaded', function() {
+            navigateTo('home');
+        });
+    </script>
+</body>
+</html>
